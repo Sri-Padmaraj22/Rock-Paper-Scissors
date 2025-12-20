@@ -13,7 +13,6 @@ const Result={
       return 'Paper';
       if(move>(2/3) && move<=1)
       return 'Scissors';
-      
     }
     
     function playgame(move)
@@ -94,6 +93,26 @@ const Result={
       displayElement.innerHTML=`Win:${Result.Win} Lose:${Result.Lose} Tie:${Result.Tie}`;
       document.querySelector('.js-result').innerHTML='';
       document.querySelector('.js-moves').innerHTML='';
+    }
+    let isAutoPlaying=false;
+    let intervalID;
+    function autoGame()
+    {
+      if(!isAutoPlaying)
+      {
+        intervalID=setInterval(function()
+        {
+          const move=computerMove();
+          playgame(move);
+        },1000);
+        isAutoPlaying=true;
+      }
+      else
+      {
+        clearInterval(intervalID);
+        isAutoPlaying=false;
+      }
+    
     }
       
     
