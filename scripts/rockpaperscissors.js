@@ -100,7 +100,7 @@ const Result={
     {
       if(!isAutoPlaying)
       {
-        intervalID=setInterval(function()
+        intervalID=setInterval(() =>
         {
           const move=computerMove();
           playgame(move);
@@ -114,5 +114,26 @@ const Result={
       }
     
     }
-      
+    
+    document.querySelector('.js-rock-button').addEventListener('click', ()=>{
+      playgame('Rock');
+    })
+
+    document.querySelector('.js-paper-button').addEventListener('click', ()=>{
+      playgame('Paper');
+    })
+
+    document.querySelector('.js-scissors-button').addEventListener('click', ()=>{
+      playgame('Scissors');
+    })
+
+    document.body.addEventListener('keydown',(event)=>{
+      if(event.key==='r')
+        playgame('Rock');
+      else if(event.key==='p')
+        playgame('Paper');
+      else if(event.key==='s')
+        playgame('Scissors');
+    });
+
     
